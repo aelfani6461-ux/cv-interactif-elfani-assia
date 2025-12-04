@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <style>
+        /* ===== Global Styles ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+            transition: all 0.3s ease; /* Transition globale pour tous les éléments */
+        }
+
+        body {
+            line-height: 1.6;
+            background-color: #121212;
+            color: #f1f1f1;
+        }
+
+        /* ===== Navigation ===== */
+        ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            background-color: #222;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        ul li {
+            margin: 0 20px;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        ul li:hover {
+            transform: translateY(-5px); /* Légère élévation lors du survol */
+        }
+
+        ul li a {
+            color: #f1f1f1;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s, transform 0.3s ease;
+        }
+
+        ul li a:hover {
+            color: #f39c12;
+            transform: scale(1.1); /* Agrandissement léger des liens au survol */
+        }
+
+        /* ===== Home Section ===== */
+        #Home {
+            background: linear-gradient(to right, #1f1f1f, #333);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            animation: fadeIn 2s forwards; /* Animation d'apparition au chargement */
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        #Home h1 {
+            font-size: 3rem;
+            margin: 10px 0;
+            animation: slideUp 1.5s ease-out;
+        }
+
+        #Home h2 {
+            font-size: 1.8rem;
+        }
+
+        #Home h3 {
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin-top: 2px;
+            border: 4px solid #444;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.2); 
+        }
+
+        
+        #ABOUTME {
+            background-color: #1a1a1a;
+            color: #eaeaea;
+            padding: 40px 20px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 2s forwards 0.5s; /* Animation d'apparition avec délai */
+        }
+
+        #ABOUTME h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #f39c12;
+            transition: color 0.3s;
+        }
+
+        #ABOUTME h2:hover {
+            color: #f1c40f; /* Changement de couleur lors du survol */
+        }
+
+        #ABOUTME p {
+            font-size: 1.2rem;
+            margin: 15px 0;
+            line-height: 1.6;
+            text-align: justify;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #ccc;
+            opacity: 0;
+            animation: fadeInText 2s forwards 1s; /* Animation des paragraphes */
+        }
+
+        @keyframes fadeInText {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        
+        #PROJECTS {
+            background-color: #2c2c2c;
+            padding: 50px 20px;
+        }
+
+        .project {
+            background: #333;
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            animation: fadeInText 2s forwards 1s;
+            max-width: 700px;
+            text-align: center;
+        }
+
+        .project h3 {
+            color: #f39c12;
+            margin-bottom: 10px;
+            transition: transform 0.3s;
+        }
+
+        .project:hover {
+            transform: translateY(1px); /* Animation au survol des projets */
+        }
+
+        .project p {
+            color: #ccc;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+      
+  
+      
+    #SKILLS {
+    background-color: #222;
+    padding: 50px 20px;
+    color: #f1f1f1;
+    text-align: center;
+}
+
+#SKILLS h2 {
+    font-size: 2.5rem;
+    color: #f39c12;
+    margin-bottom: 30px;
+}
+
+.skills-container {
+    max-width: 800px;
+    margin: auto;
+    text-align: left;
+}
+
+.skill {
+    margin-bottom: 20px;
+}
+
+.skill label {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #f1f1f1;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    width: 100%;
+    background-color: #444;
+    border-radius: 8px;
+    height: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background-color: #f39c12;
+    transition: width 1s ease;
+}
+
+.percentage {
+    font-size: 1rem;
+    color: #f39c12;
+    font-weight: bold;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+
+        /* ===== Contact Me Section ===== */
+        #CONTACTME {
+            background-color: #1f1f1f;
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        /* Transition pour les liens dans la section contact */
+        #CONTACTME ul li a {
+            color: #f39c12;
+            text-decoration: none;
+            transition: color 0.3s, text-decoration 0.3s ease;
+        }
+
+        #CONTACTME ul li a:hover {
+            color: #f1c40f;
+            text-decoration: underline;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            ul {
+                flex-direction: column;
+                padding: 10px 0;
+            }
+
+            ul li {
+                margin: 10px 0;
+            }
+
+            #Home h1 {
+                font-size: 2.2rem;
+            }
+
+            #Home h2 {
+                font-size: 1.5rem;
+            }
+
+            .profile-pic {
+                width: 140px;
+                height: 140px;
+            }
+
+            #SKILLS ul li {
+                font-size: 1rem;
+            }
+        }
+.carte3d {
+  perspective: 1000px;
+  width: 300px;
+  height: 200px;
+  margin: 60px auto;
+}
+
+.carte-interieure {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+
+.carte3d:hover .carte-interieure {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+ align-items: center;
+  color: white;
+  font-size: 1.1em;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.face.avant {
+  background: linear-gradient(135deg, #222,#222);
+}
+
+.face.arriere {
+  background: linear-gradient(135deg,  #f39c12,  #f39c12);
+  transform: rotateY(180deg);
+}
+.portfolio {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin: 50px auto;
+  max-width: 900px;
+  color:#222
+}
+
+.item {
+  background: #fff;
+  border-radius: 12px;
+  width: 250px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin: 10px;
+  overflow: hidden;
+}
+item img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+carte {
+  position: relative;
+  width: 400px;
+  height: 250px;
+  margin: 60px auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.carte__image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.3s ease;
+}
+.carte__content {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  
+  padding: 15px;
+}
+
+.carte:hover .carte__image {
+  opacity: 0.6;
+}
+.badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #ff5a5f;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  z-index: 2;
+}
+
+
+
+
+
+
+    </style>
+</head>
+<body>
+
+    <ul>
+        <li><a href="#Home">Home</a></li>
+        <li><a href="#ABOUTME">About Me</a></li>
+        <li><a href="#PROJECTS">Projects</a></li>
+        <li><a href="#SKILLS">Skills</a></li>
+        <li><a href="#CONTACTME">Contact Me</a></li>
+    </ul>
+
+    <section id="Home">
+        <h2>Hello, my name is</h2>
+        <h1>Assia Elfani</h1>
+        <h3>Student</h3>
+        
+        <!-- Profile Image -->
+        <img src="WhatsApp Image 2025-11-10 at 23.15.23 (1).jpeg" alt="Assia Elfani" class="profile-pic">
+    </section>
+
+    
+
+   
+
+    <section id="ABOUTME">
+    <h2>About Me</h2>
+    <p>
+        I am Assia Elfani, a passionate and dedicated web development student with a strong interest in creating innovative and user-centered digital solutions. With a foundation in **HTML**, **CSS**, and **JavaScript**, I am eager to expand my skills and contribute to projects that solve real-world problems.
+    </p>
+    <p>
+        My approach to development is centered around **efficiency**, **creativity**, and a commitment to producing high-quality code. I am continuously honing my skills through hands-on projects and staying up-to-date with the latest trends and technologies in the web development industry.
+    </p>
+    <p>
+        I am driven by challenges and am always looking for opportunities to apply my knowledge in practical, impactful ways. Whether it’s through building responsive websites or exploring new frameworks, I’m committed to delivering experiences that exceed user expectations.
+    </p>
+    <p>
+        I am excited about the future of web development and look forward to collaborating with like-minded professionals and gaining more experience to refine my craft.
+    </p>
+</section>
+
+
+    <section id="PROJECTS">
+        <h2>Projects</h2>
+
+        <div class="project">
+            <h3>My First Portfolio Website</h3>
+            <p>This is my very first web development project. I created this personal portfolio to showcase my skills and introduce myself. It helped me learn HTML and CSS fundamentals.</p>
+            <p><strong>Technologies:</strong> HTML, CSS</p>
+        </div>
+    </section>
+
+<section id="SKILLS">
+    <h2>Skills</h2>
+    <div class="skills-container">
+        <div class="skill">
+            <label>HTML & CSS</label>
+            <div class="progress-bar">
+                <div class="progress" style="width: 100%"></div>
+            </div>
+            <span class="percentage">100%</span>
+        </div>
+        <div class="skill">
+            <label>JavaScript</label>
+            <div class="progress-bar">
+                <div class="progress" style="width: 80%"></div>
+            </div>
+            <span class="percentage">80%</span>
+        </div>
+        <div class="skill">
+            <label>Responsive Design</label>
+            <div class="progress-bar">
+                <div class="progress" style="width: 90%"></div>
+            </div>
+            <span class="percentage">90%</span>
+        </div>
+        <div class="skill">
+            <label>Problem Solving</label>
+            <div class="progress-bar">
+                <div class="progress" style="width: 85%"></div>
+            </div>
+            <span class="percentage">85%</span>
+        </div>
+        <div class="skill">
+            <label>Creativity & Curiosity</label>
+            <div class="progress-bar">
+                <div class="progress" style="width: 75%"></div>
+            </div>
+            <span class="percentage">75%</span>
+        </div>
+    </div>
+
+   
+
+</section>
+<section class="portfolio">
+    <div class="item">
+      <h3>Portfolio Design</h3>
+    </div>
+    <div class="item">
+      <h3>Design web</h3>
+    </div>
+    <div class="item">
+      <h3>Dashboard</h3>
+    </div>
+  </section>
+
+ <section class="carte3d">
+  <div class="carte-interieure">
+    <div class="face avant">
+      <h3>Carte 3D</h3>
+    </div>
+    <div class="face arriere">
+      <h3>Carte 3D</h3>
+    
+  </div>
+</section>
+
+    <section id="CONTACTME">
+        <ul>
+            <li>Email: <a href="mailto:a.elfani6461@uca.ac.ma">a.elfani6461@uca.ac.ma</a></li>
+            <li>LinkedIn: <a href="https://www.linkedin.com/in/ASSIA-EL-FANI" target="_blank">linkedin.com/in/ASSIA-EL-FANI</a></li>
+            <li>GitHub: <a href="https://github.com/aelfani6461-ux" target="_blank">github.com/assiaelfani</a></li>
+        </ul>
+    </section>
+  
+
+
+    <footer>
+        <p>©2025 Universite FSSM-Assia Elfani.</p>
+    </footer>
+
+</body>
+</html>
